@@ -143,7 +143,7 @@ export const portfolioConfig = {
   },
   socials: {
     linkedin: "https://www.linkedin.com/in/sowmya-kumari-264482295/",
-    github: "", // Add verified GitHub profile URL here, e.g. "https://github.com/your-username"
+    github: "https://github.com/samkumari",
     email: "sowmyakumari612@gmail.com",
     showPhone: false,
     phone: "",
@@ -605,7 +605,8 @@ export const portfolioConfig = {
      * Formspree endpoint URL, e.g. "https://formspree.io/f/yourFormId"
      * Set NEXT_PUBLIC_FORMSPREE_ENDPOINT in .env.local / Vercel, or paste it directly here.
      */
-    formspreeEndpoint: process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || "",
+    formspreeEndpoint:
+      process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || "https://formspree.io/f/mzzvdazn",
   },
   footer: {
     tagline: "Designed with curiosity. Built with purpose.",
