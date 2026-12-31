@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -351,8 +352,18 @@ export function ProjectsSection() {
               className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-[2rem] border border-[var(--border-subtle)] bg-[var(--bg-primary)] shadow-2xl"
             >
               {/* Sticky header visual */}
-              <div className="relative h-52 sm:h-60 w-full border-b border-[var(--border-subtle)]">
-                <ProjectArtwork project={selectedProject} />
+              <div className="relative h-56 sm:h-72 w-full border-b border-[var(--border-subtle)] bg-white overflow-hidden">
+                {selectedProject.imageUrl ? (
+                  <Image
+                    src={selectedProject.imageUrl}
+                    alt={`${selectedProject.title} official recognition`}
+                    fill
+                    sizes="(max-width: 768px) 95vw, 768px"
+                    className="object-contain p-2"
+                  />
+                ) : (
+                  <ProjectArtwork project={selectedProject} />
+                )}
                 <button
                   type="button"
                   onClick={() => setSelectedProject(null)}

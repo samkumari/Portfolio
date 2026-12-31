@@ -102,6 +102,7 @@ export interface CertificationItem {
   date: string;
   imageUrl?: string;
   credentialUrl?: string;
+  credentialNote?: string;
   tags: string[];
 }
 
@@ -222,11 +223,11 @@ export const portfolioConfig = {
       title: "RecycloX",
       category: "Sustainability & Innovation",
       featuredLabel: "MSME 5.0 Hackathon Winner",
-      statusLabel: "March 2026 • Flagship",
+      statusLabel: "31 March 2026 • Flagship",
       shortDescription:
-        "An innovative sustainability-focused solution addressing waste management challenges through product innovation.",
+        "RecycloX (Waste to Worth. The Smart 3R Way) — an innovative sustainability-focused solution addressing waste management challenges through product innovation.",
       overview:
-        "RecycloX is a sustainability-driven innovation developed for the MSME 5.0 Hackathon to tackle real-world waste management challenges. Created by a five-member team, the initiative earned recognition along with a ₹15 lakh product development grant to advance the solution.",
+        "RecycloX (Waste to Worth. The Smart 3R Way) is a sustainability-driven innovation developed for the MSME Idea Hackathon 5.0 (Idea Reference No. IDEATS035770) under the mentorship of Dr. K. Rajendra Prasad, HoD, CSE (Data Science), IARE. Created by a five-member team, it was sanctioned a ₹15 lakh product development grant on 31 March 2026.",
       problemStatement:
         "Waste management presents pressing environmental and operational challenges that demand practical, scalable product innovation rather than short-term workarounds.",
       proposedSolution:
@@ -241,10 +242,12 @@ export const portfolioConfig = {
         "Built collaboratively by a five-member interdisciplinary team",
       ],
       outcomes: [
-        "Winner of MSME 5.0 Hackathon (March 2026)",
+        "Winner of MSME Idea Hackathon 5.0 (Sanctioned 31 March 2026)",
+        "Idea Reference No. IDEATS035770 • Mentor: Dr. K. Rajendra Prasad, HoD, CSE (Data Science)",
         "Secured a ₹15 lakh product development grant (awarded to the five-member team)",
       ],
       theme: "sage",
+      imageUrl: "/images/msme-hackathon.jpg",
       isFlagship: true,
     },
     {
@@ -439,20 +442,20 @@ export const portfolioConfig = {
     hackathon: {
       label: "Innovation & Entrepreneurship",
       title: "MSME 5.0 Hackathon Winner",
-      project: "RecycloX",
-      date: "March 2026",
+      project: "RecycloX (Waste to Worth. The Smart 3R Way)",
+      date: "31 March 2026",
       description:
-        "Recognized for developing an innovative sustainability-focused solution addressing waste management challenges.",
+        "Recognized at the MSME Idea Hackathon 5.0 for developing an innovative sustainability-focused solution addressing waste management challenges.",
       highlights: [
-        "MSME 5.0 Hackathon Winner",
+        "Idea Ref: IDEATS035770",
         "Five-member team",
         "₹15 lakh product development grant",
       ],
       grantNote:
-        "Awarded as a team product development grant to the five-member team — not an individual cash prize.",
+        "Sanctioned 31 March 2026 as a team product development grant (not an individual cash prize) • Mentor: Dr. K. Rajendra Prasad, HoD, CSE (Data Science).",
       expandedStory:
-        "Working together as a five-member team, RecycloX focused on bringing practical product innovation to waste management and sustainability. Winning the MSME 5.0 Hackathon in March 2026 unlocked a ₹15 lakh product development grant for the team to continue developing the concept into a viable solution.",
-      imageUrl: "", // Add authentic hackathon photo path in public/images/ when available
+        "Developed under the mentorship of Dr. K. Rajendra Prasad, HoD, CSE (Data Science) at IARE, RecycloX (Waste to Worth. The Smart 3R Way) earned recognition at the MSME Idea Hackathon 5.0 (Idea Reference No. IDEATS035770). Sanctioned on 31 March 2026, the ₹15 lakh product development grant supports the five-member team in advancing the sustainability concept into a practical solution.",
+      imageUrl: "/images/msme-hackathon.jpg",
     },
     competitiveSummary: {
       totalProblems: 450,
@@ -560,37 +563,48 @@ export const portfolioConfig = {
   certifications: [
     {
       id: "powerbi-2025",
-      title: "Data Analytics and Visualization using Power BI",
-      date: "July 2025",
-      tags: ["Analytics", "Power BI", "Visualization"],
+      title: "Data Analysis and Visualization with Power BI",
+      issuer: "Microsoft (Coursera)",
+      date: "July 13, 2025",
+      imageUrl: "/images/cert-powerbi.jpg",
+      credentialUrl: "https://coursera.org/verify/X2MLAZN188M2",
+      tags: ["Analytics", "Power BI", "Microsoft"],
     },
     {
       id: "dsa-java-nptel",
-      title: "Data Structures and Algorithms using Java",
+      title: "Data Structure and Algorithms using Java",
       issuer: "IIT Kharagpur, NPTEL",
-      date: "October 2024",
-      tags: ["Java", "DSA", "Algorithms"],
+      date: "Jul–Oct 2024",
+      imageUrl: "/images/cert-nptel-dsa.jpg",
+      credentialNote: "Elite • 71% score • 12-week course • Roll: NPTEL24CS96S450202942",
+      tags: ["Java", "DSA", "Elite • 71%"],
     },
     {
       id: "data-analysis-python-ibm",
-      title: "Data Analysis with Python",
-      issuer: "IBM",
-      date: "September 2024",
-      tags: ["Python", "Data Analysis"],
+      title: "Data Analysis with Python: From Raw Data to Insights",
+      issuer: "IBM (Coursera)",
+      date: "September 25, 2024",
+      imageUrl: "/images/cert-ibm-python.jpg",
+      credentialUrl: "https://coursera.org/verify/X9RLO8ELBG60",
+      tags: ["Python", "Data Analysis", "IBM"],
     },
     {
       id: "sql-python-ibm",
       title: "Databases and SQL for Data Science with Python",
-      issuer: "IBM",
-      date: "August 2024",
-      tags: ["SQL", "Databases", "Python"],
+      issuer: "IBM (Coursera)",
+      date: "August 10, 2024",
+      imageUrl: "/images/cert-ibm-sql.jpg",
+      credentialUrl: "https://coursera.org/verify/UHLYGERHXMTS",
+      tags: ["SQL", "Databases", "IBM"],
     },
     {
       id: "programming-java-nptel",
       title: "Programming in Java",
       issuer: "IIT Kharagpur, NPTEL",
-      date: "November 2023",
-      tags: ["Java", "OOP"],
+      date: "Jan–Apr 2024",
+      imageUrl: "/images/cert-nptel-java.jpg",
+      credentialNote: "Elite • 63% score • 12-week course • Roll: NPTEL24CS43S1057403533",
+      tags: ["Java", "OOP", "Elite • 63%"],
     },
   ] satisfies CertificationItem[],
   philosophy: {

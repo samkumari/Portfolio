@@ -272,21 +272,42 @@ export function AchievementsSection() {
             </div>
 
             {hackathon.imageUrl && (
-              <div className="relative z-10 mt-6 pt-4 border-t border-white/10">
+              <div className="relative z-10 mt-6 pt-5 border-t border-white/10 space-y-3">
                 <button
                   type="button"
                   onClick={() =>
                     setLightboxImage({
                       src: hackathon.imageUrl,
                       title: `${hackathon.title} — ${hackathon.project}`,
-                      caption: hackathon.description,
+                      caption: hackathon.grantNote,
                     })
                   }
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#C6A76B]/50 px-4 py-1.5 text-xs font-medium text-[#E8CF9A] hover:bg-white/10 cursor-pointer"
+                  className="group relative block w-full aspect-[16/9] rounded-2xl overflow-hidden border border-[#C6A76B]/35 bg-white cursor-pointer"
                 >
-                  <Eye className="w-3.5 h-3.5" />
-                  View Event Photo
+                  <Image
+                    src={hackathon.imageUrl}
+                    alt={`${hackathon.title} — ${hackathon.project}`}
+                    fill
+                    sizes="(max-width: 1024px) 92vw, 540px"
+                    className="object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
                 </button>
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightboxImage({
+                        src: hackathon.imageUrl,
+                        title: `${hackathon.title} — ${hackathon.project}`,
+                        caption: hackathon.grantNote,
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#C6A76B]/50 px-4 py-1.5 text-xs font-medium text-[#E8CF9A] hover:bg-white/10 cursor-pointer"
+                  >
+                    <Eye className="w-3.5 h-3.5" />
+                    View Full Image
+                  </button>
+                </div>
               </div>
             )}
           </motion.article>

@@ -77,54 +77,80 @@ export function CertificationsSection() {
             transition={{ duration: 0.55, delay: idx * 0.05 }}
             whileHover={{ y: -5 }}
             onClick={() => setSelectedCert(cert)}
-            className="group cursor-pointer w-[300px] sm:w-[340px] shrink-0 snap-start rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 sm:p-7 flex flex-col justify-between transition-shadow hover:shadow-[var(--shadow-soft)] relative overflow-hidden"
+            className="group cursor-pointer w-[320px] sm:w-[375px] shrink-0 snap-start rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] overflow-hidden flex flex-col justify-between transition-shadow hover:shadow-[var(--shadow-soft)] relative"
           >
             <div
-              className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#7954C7] via-[#C6A76B] to-[#7954C7] opacity-65 group-hover:opacity-100 transition-opacity"
+              className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#7954C7] via-[#C6A76B] to-[#7954C7] opacity-75 group-hover:opacity-100 transition-opacity z-10"
               aria-hidden="true"
             />
 
             <div>
-              <div className="flex items-center justify-between gap-2 mb-5">
-                <div className="w-10 h-10 rounded-2xl bg-[#C6A76B]/18 text-[#9A7B3E] dark:text-[#D4B87E] flex items-center justify-center">
-                  <BadgeCheck className="w-5 h-5" />
+              {cert.imageUrl && (
+                <div className="relative aspect-[16/11] w-full bg-white border-b border-[var(--border-subtle)] overflow-hidden">
+                  <Image
+                    src={cert.imageUrl}
+                    alt={`${cert.title} certificate`}
+                    fill
+                    sizes="(max-width: 640px) 320px, 375px"
+                    className="object-contain p-2 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                  />
                 </div>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-                  <Calendar className="w-3 h-3" />
-                  {cert.date}
-                </span>
-              </div>
-
-              <h3 className="font-serif text-xl font-medium text-[var(--text-primary)] leading-snug group-hover:text-[var(--accent-violet)] transition-colors">
-                {cert.title}
-              </h3>
-
-              {cert.issuer && (
-                <p className="mt-2 font-display text-sm text-[var(--text-secondary)]">
-                  {cert.issuer}
-                </p>
               )}
 
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {cert.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full bg-[var(--bg-secondary)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]"
-                  >
-                    {tag}
+              <div className="p-5 sm:p-6 pb-4">
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <div className="w-8 h-8 rounded-xl bg-[#C6A76B]/18 text-[#9A7B3E] dark:text-[#D4B87E] flex items-center justify-center shrink-0">
+                    <BadgeCheck className="w-4 h-4" />
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                    <Calendar className="w-3 h-3" />
+                    {cert.date}
                   </span>
-                ))}
+                </div>
+
+                <h3 className="font-serif text-lg sm:text-[1.22rem] font-medium text-[var(--text-primary)] leading-snug group-hover:text-[var(--accent-violet)] transition-colors">
+                  {cert.title}
+                </h3>
+
+                {cert.issuer && (
+                  <p className="mt-1.5 font-display text-sm text-[var(--text-secondary)]">
+                    {cert.issuer}
+                  </p>
+                )}
+
+                {cert.credentialNote && (
+                  <p className="mt-1.5 font-mono text-[10px] text-[var(--accent-gold-deep)]">
+                    {cert.credentialNote}
+                  </p>
+                )}
+
+                <div className="mt-3.5 flex flex-wrap gap-1.5">
+                  {cert.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full bg-[var(--bg-secondary)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between">
+            <div className="mx-5 sm:mx-6 mb-5 pt-3.5 border-t border-[var(--border-subtle)] flex items-center justify-between">
               <span className="text-xs font-medium text-[var(--accent-violet)]">
-                Preview Details
+                View Certificate
               </span>
               {cert.credentialUrl && (
-                <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--text-muted)]">
-                  Credential <ExternalLink className="w-3 h-3" />
-                </span>
+                <a
+                  href={cert.credentialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--text-muted)] hover:text-[var(--accent-violet)] transition-colors"
+                >
+                  Verify <ExternalLink className="w-3 h-3" />
+                </a>
               )}
             </div>
           </motion.article>
@@ -147,25 +173,25 @@ export function CertificationsSection() {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.96, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-xl rounded-[2rem] border border-[#C6A76B]/45 bg-[var(--bg-primary)] p-7 sm:p-9 shadow-2xl"
+              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[2rem] border border-[#C6A76B]/45 bg-[var(--bg-primary)] p-6 sm:p-8 shadow-2xl"
             >
               <button
                 type="button"
                 onClick={() => setSelectedCert(null)}
                 aria-label="Close certificate preview"
-                className="absolute top-5 right-5 w-9 h-9 rounded-full border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-primary)] cursor-pointer"
+                className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-[var(--bg-card)]/90 border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-primary)] cursor-pointer shadow-sm"
               >
                 <X className="w-4 h-4" />
               </button>
 
               {selectedCert.imageUrl ? (
-                <div className="relative aspect-[16/11] w-full rounded-2xl overflow-hidden border border-[var(--border-subtle)] mb-6">
+                <div className="relative aspect-[16/11] w-full rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-white mb-6">
                   <Image
                     src={selectedCert.imageUrl}
                     alt={selectedCert.title}
                     fill
-                    sizes="(max-width: 640px) 92vw, 540px"
-                    className="object-contain bg-[var(--bg-secondary)]"
+                    sizes="(max-width: 768px) 92vw, 760px"
+                    className="object-contain p-2"
                   />
                 </div>
               ) : (
@@ -189,6 +215,12 @@ export function CertificationsSection() {
                 {selectedCert.issuer && <span className="opacity-40">•</span>}
                 <span className="font-mono text-xs">{selectedCert.date}</span>
               </div>
+
+              {selectedCert.credentialNote && (
+                <p className="mt-2 font-mono text-xs text-[var(--accent-gold-deep)]">
+                  {selectedCert.credentialNote}
+                </p>
+              )}
 
               {selectedCert.credentialUrl && (
                 <a

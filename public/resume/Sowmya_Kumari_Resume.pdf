@@ -4,7 +4,7 @@
 3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj
 4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
 5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
-6 0 obj << /Length 4965 >> stream
+6 0 obj << /Length 5102 >> stream
 BT /F2 22 Tf 0.188 0.137 0.239 rg 52 785 Td (SOWMYA KUMARI) Tj ET
 BT /F1 10.5 Tf 0.475 0.329 0.78 rg 52 766 Td (B.Tech CSE \(Data Science\)  |  AI Developer  |  Technical Mentor) Tj ET
 BT /F1 9 Tf 0.25 0.25 0.28 rg 52 750 Td (Email: sowmyakumari612@gmail.com  |  LinkedIn: linkedin.com/in/sowmya-kumari-264482295) Tj ET
@@ -20,8 +20,8 @@ BT /F1 9 Tf 0.604 0.482 0.243 rg 52 610 Td (Academic Excellence Award - 9.6/10 G
 BT /F1 9.2 Tf 0.125 0.125 0.141 rg 52 592 Td (Sri Chaitanya, Hyderabad  \(2021 - 2023\)  -  Intermediate, GPA: 9.33/10) Tj ET
 BT /F1 9.2 Tf 0.125 0.125 0.141 rg 52 578 Td (Wisdom Grammar High School  \(Completed March 2021\)  -  SSC, GPA: 10/10) Tj ET
 BT /F2 10.5 Tf 0.188 0.137 0.239 rg 52 552 Td (ACHIEVEMENTS) Tj ET
-BT /F1 9.2 Tf 0.125 0.125 0.141 rg 52 536 Td (- MSME 5.0 Hackathon Winner \(March 2026\) - Project: RecycloX \(5-member team, Rs. 15 lakh) Tj ET
-BT /F1 9.2 Tf 0.125 0.125 0.141 rg 52 523 Td (  product development grant awarded to the team\).) Tj ET
+BT /F1 9.2 Tf 0.125 0.125 0.141 rg 52 536 Td (- MSME Idea Hackathon 5.0 Winner \(31 March 2026\) - RecycloX \(Ref: IDEATS035770, Rs. 15 lakh) Tj ET
+BT /F1 9.2 Tf 0.125 0.125 0.141 rg 52 523 Td (  product development grant awarded to the 5-member team; Mentor: Dr. K. Rajendra Prasad\).) Tj ET
 BT /F1 9.2 Tf 0.125 0.125 0.141 rg 52 509 Td (- Academic Excellence Award - Achieved 9.6/10 GPA.) Tj ET
 BT /F1 9.2 Tf 0.125 0.125 0.141 rg 52 495 Td (- Competitive Programming - 450+ problems solved \(GeeksforGeeks: 300+, Inst. Rank 104;) Tj ET
 BT /F1 9.2 Tf 0.125 0.125 0.141 rg 52 482 Td (  LeetCode: 150+; HackerRank: Golden Badge\).) Tj ET
@@ -45,11 +45,11 @@ BT /F1 9 Tf 0.125 0.125 0.141 rg 52 198 Td (AI & Automation: LangChain, LangGrap
 BT /F1 9 Tf 0.125 0.125 0.141 rg 52 185 Td (Frontend: HTML, CSS, Streamlit   |   Cloud & DevOps: Docker, AWS EC2, Git, GitHub) Tj ET
 BT /F1 9 Tf 0.125 0.125 0.141 rg 52 172 Td (Databases & Analytics: MySQL, MongoDB, Power BI) Tj ET
 BT /F2 10.5 Tf 0.188 0.137 0.239 rg 52 146 Td (CERTIFICATIONS) Tj ET
-BT /F1 9 Tf 0.125 0.125 0.141 rg 52 130 Td (- Data Analytics and Visualization using Power BI \(July 2025\)) Tj ET
-BT /F1 9 Tf 0.125 0.125 0.141 rg 52 117 Td (- Data Structures and Algorithms using Java - IIT Kharagpur, NPTEL \(October 2024\)) Tj ET
-BT /F1 9 Tf 0.125 0.125 0.141 rg 52 104 Td (- Data Analysis with Python - IBM \(September 2024\)) Tj ET
-BT /F1 9 Tf 0.125 0.125 0.141 rg 52 91 Td (- Databases and SQL for Data Science with Python - IBM \(August 2024\)) Tj ET
-BT /F1 9 Tf 0.125 0.125 0.141 rg 52 78 Td (- Programming in Java - IIT Kharagpur, NPTEL \(November 2023\)) Tj ET
+BT /F1 9 Tf 0.125 0.125 0.141 rg 52 130 Td (- Data Analysis and Visualization with Power BI - Microsoft / Coursera \(July 13, 2025\)) Tj ET
+BT /F1 9 Tf 0.125 0.125 0.141 rg 52 117 Td (- Data Structure and Algorithms using Java - IIT Kharagpur, NPTEL \(Jul-Oct 2024, Elite 71%\)) Tj ET
+BT /F1 9 Tf 0.125 0.125 0.141 rg 52 104 Td (- Data Analysis with Python: From Raw Data to Insights - IBM / Coursera \(Sep 25, 2024\)) Tj ET
+BT /F1 9 Tf 0.125 0.125 0.141 rg 52 91 Td (- Databases and SQL for Data Science with Python - IBM / Coursera \(Aug 10, 2024\)) Tj ET
+BT /F1 9 Tf 0.125 0.125 0.141 rg 52 78 Td (- Programming in Java - IIT Kharagpur, NPTEL \(Jan-Apr 2024, Elite 63%\)) Tj ET
 endstream endobj
 xref
 0 7
@@ -62,5 +62,5 @@ xref
 0000000396 00000 n 
 trailer << /Size 7 /Root 1 0 R >>
 startxref
-5412
+5549
 %%EOF
