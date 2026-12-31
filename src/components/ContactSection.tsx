@@ -73,20 +73,19 @@ export function ContactSection() {
     }
 
     try {
+      const formData = new FormData();
+      formData.append("name", data.name);
+      formData.append("email", data.email);
+      formData.append("subject", data.subject);
+      formData.append("message", data.message);
+      formData.append("_gotcha", "");
+
       const res = await fetch(formspreeEndpoint, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify({
-          name: data.name,
-          email: data.email,
-          subject: data.subject,
-          message: data.message,
-          _subject: `[Portfolio] ${data.subject}`,
-          _replyto: data.email,
-        }),
+        body: formData,
       });
 
       const json = await res.json().catch(() => null);
@@ -214,14 +213,20 @@ export function ContactSection() {
             transition={{ duration: 0.7 }}
             className="lg:col-span-7 rounded-[2rem] border border-white/12 bg-white/[0.04] backdrop-blur-md p-6 sm:p-9"
           >
-            <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
-              {/* Honeypot field for Formspree spam filtering */}
+            <form
+              action={formspreeEndpoint || undefined}
+              method="POST"
+              onSubmit={handleSubmit(onSubmit)}
+              noValidate
+              className="space-y-5"
+            >
+              {/* Hidden honeypot field for Formspree spam filtering */}
               <input
                 type="text"
                 tabIndex={-1}
                 autoComplete="off"
                 aria-hidden="true"
-                className="hidden"
+                style={{ display: "none" }}
                 {...register("_gotcha")}
               />
 
