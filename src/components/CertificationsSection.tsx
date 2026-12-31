@@ -1,137 +1,242 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BadgeCheck,
+  Calendar,
+  ExternalLink,
+  X,
+} from "lucide-react";
 import { portfolioConfig, type CertificationItem } from "@/data/portfolio";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 export function CertificationsSection() {
-  const [selected, setSelected] = useState<CertificationItem | null>(null);
-  const certifications: readonly CertificationItem[] = portfolioConfig.certifications;
+  const [selectedCert, setSelectedCert] = useState<CertificationItem | null>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelected(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  const certifications: readonly CertificationItem[] = portfolioConfig.certifications;
+  const scrollTrack = (dir: "left" | "right") => {
+    if (!trackRef.current) return;
+    trackRef.current.scrollBy({
+      left: dir === "left" ? -360 : 360,
+      behavior: "smooth",
+    });
+  };
 
   return (
     <section
       id="certifications"
-      className="max-w-[1120px] mx-auto px-5 sm:px-8 py-16 sm:py-20 border-t border-[var(--border)]"
+      className="relative py-24 sm:py-28 bg-[var(--bg-secondary)]/55 border-y border-[var(--border-subtle)] overflow-hidden"
     >
-      <SectionHeader index="06" label="Certifications" title="Credentials" />
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+          <SectionHeader
+            number="07"
+            eyebrow="Always Learning"
+            title="Verified certifications."
+            description="Structured learning across data analytics, Python, SQL, and Java foundations."
+            className="mb-0"
+          />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {certifications.map((cert) => (
-          <article
-            key={cert.id}
-            onClick={() => setSelected(cert)}
-            className="group cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden flex flex-col transition-colors hover:border-[var(--border-strong)]"
-          >
-            {cert.imageUrl && (
-              <div className="relative aspect-[16/11] w-full bg-white border-b border-[var(--border)] overflow-hidden">
-                <Image
-                  src={cert.imageUrl}
-                  alt={cert.title}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 350px"
-                  className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
-                />
-              </div>
-            )}
-
-            <div className="p-4 flex flex-col flex-1">
-              <h3 className="font-medium text-[15px] leading-snug text-[var(--ink)]">
-                {cert.title}
-              </h3>
-
-              <p className="mt-1.5 text-xs text-[var(--ink-secondary)]">
-                {cert.issuer}
-              </p>
-
-              <div className="mt-auto pt-3 flex items-center justify-between gap-2 font-mono text-[10px] text-[var(--ink-muted)]">
-                <span>{cert.date}</span>
-                {cert.credentialUrl ? (
-                  <a
-                    href={cert.credentialUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center gap-0.5 text-[var(--ink)] hover:text-[var(--accent-soft)] transition-colors"
-                  >
-                    Verify <ArrowUpRight className="w-3 h-3" />
-                  </a>
-                ) : (
-                  <span className="text-[var(--accent-gold)]">
-                    {cert.title.includes("Structure") ? "Elite · 71%" : "Elite · 63%"}
-                  </span>
-                )}
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      {selected && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setSelected(null)}
-          className="fixed inset-0 z-[90] bg-black/75 backdrop-blur-[2px] flex items-center justify-center p-4"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl bg-[var(--surface)] border border-[var(--border)] p-4 sm:p-5"
-          >
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={() => setSelected(null)}
-              aria-label="Close certificate"
-              className="absolute top-3 right-3 z-10 w-8 h-8 rounded-md bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--ink)] cursor-pointer"
+              onClick={() => scrollTrack("left")}
+              aria-label="Scroll certifications left"
+              className="w-10 h-10 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card)] flex items-center justify-center hover:border-[var(--accent-violet)] transition-colors cursor-pointer"
             >
-              <X className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4" />
             </button>
+            <button
+              type="button"
+              onClick={() => scrollTrack("right")}
+              aria-label="Scroll certifications right"
+              className="w-10 h-10 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card)] flex items-center justify-center hover:border-[var(--accent-violet)] transition-colors cursor-pointer"
+            >
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </div>
 
-            {selected.imageUrl && (
-              <div className="relative aspect-[16/11] w-full rounded-lg overflow-hidden bg-white border border-[var(--border)]">
-                <Image
-                  src={selected.imageUrl}
-                  alt={selected.title}
-                  fill
-                  sizes="(max-width: 768px) 95vw, 760px"
-                  className="object-contain p-1"
-                />
-              </div>
-            )}
+      {/* Horizontal draggable certificate gallery */}
+      <div
+        ref={trackRef}
+        className="flex gap-5 overflow-x-auto snap-x snap-mandatory px-5 sm:px-8 lg:px-[max(2.5rem,calc((100vw-1280px)/2+2.5rem))] pb-5"
+      >
+        {certifications.map((cert, idx) => (
+          <motion.article
+            key={cert.id}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, delay: idx * 0.05 }}
+            whileHover={{ y: -5 }}
+            onClick={() => setSelectedCert(cert)}
+            className="group cursor-pointer w-[320px] sm:w-[375px] shrink-0 snap-start rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] overflow-hidden flex flex-col justify-between transition-shadow hover:shadow-[var(--shadow-soft)] relative"
+          >
+            <div
+              className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#7954C7] via-[#C6A76B] to-[#7954C7] opacity-75 group-hover:opacity-100 transition-opacity z-10"
+              aria-hidden="true"
+            />
 
-            <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h3 className="font-serif text-xl font-medium text-[var(--ink)]">
-                  {selected.title}
+            <div>
+              {cert.imageUrl && (
+                <div className="relative aspect-[16/11] w-full bg-white border-b border-[var(--border-subtle)] overflow-hidden">
+                  <Image
+                    src={cert.imageUrl}
+                    alt={`${cert.title} certificate`}
+                    fill
+                    sizes="(max-width: 640px) 320px, 375px"
+                    className="object-contain p-2 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                  />
+                </div>
+              )}
+
+              <div className="p-5 sm:p-6 pb-4">
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <div className="w-8 h-8 rounded-xl bg-[#C6A76B]/18 text-[#9A7B3E] dark:text-[#D4B87E] flex items-center justify-center shrink-0">
+                    <BadgeCheck className="w-4 h-4" />
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                    <Calendar className="w-3 h-3" />
+                    {cert.date}
+                  </span>
+                </div>
+
+                <h3 className="font-serif text-lg sm:text-[1.22rem] font-medium text-[var(--text-primary)] leading-snug group-hover:text-[var(--accent-violet)] transition-colors">
+                  {cert.title}
                 </h3>
-                <p className="text-xs text-[var(--ink-muted)] mt-0.5">
-                  {selected.issuer} · {selected.date}
-                  {selected.credentialNote ? ` · ${selected.credentialNote}` : ""}
-                </p>
+
+                {cert.issuer && (
+                  <p className="mt-1.5 font-display text-sm text-[var(--text-secondary)]">
+                    {cert.issuer}
+                  </p>
+                )}
+
+                {cert.credentialNote && (
+                  <p className="mt-1.5 font-mono text-[10px] text-[var(--accent-gold-deep)]">
+                    {cert.credentialNote}
+                  </p>
+                )}
+
+                <div className="mt-3.5 flex flex-wrap gap-1.5">
+                  {cert.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full bg-[var(--bg-secondary)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
-              {selected.credentialUrl && (
+            </div>
+
+            <div className="mx-5 sm:mx-6 mb-5 pt-3.5 border-t border-[var(--border-subtle)] flex items-center justify-between">
+              <span className="text-xs font-medium text-[var(--accent-violet)]">
+                View Certificate
+              </span>
+              {cert.credentialUrl && (
                 <a
-                  href={selected.credentialUrl}
+                  href={cert.credentialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="shrink-0 inline-flex items-center gap-1.5 rounded-md bg-[var(--ink)] text-[var(--bg)] px-4 py-2 text-xs font-medium"
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--text-muted)] hover:text-[var(--accent-violet)] transition-colors"
                 >
-                  Verify credential <ArrowUpRight className="w-3.5 h-3.5" />
+                  Verify <ExternalLink className="w-3 h-3" />
                 </a>
               )}
             </div>
-          </div>
-        </div>
-      )}
+          </motion.article>
+        ))}
+      </div>
+
+      {/* Fullscreen Certificate Preview Modal */}
+      <AnimatePresence>
+        {selectedCert && (
+          <motion.div
+            key="cert-modal"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedCert(null)}
+            className="fixed inset-0 z-[85] bg-[#14101B]/75 backdrop-blur-md flex items-center justify-center p-4"
+          >
+            <motion.div
+              initial={{ scale: 0.94, opacity: 0, y: 16 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[2rem] border border-[#C6A76B]/45 bg-[var(--bg-primary)] p-6 sm:p-8 shadow-2xl"
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedCert(null)}
+                aria-label="Close certificate preview"
+                className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-[var(--bg-card)]/90 border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-primary)] cursor-pointer shadow-sm"
+              >
+                <X className="w-4 h-4" />
+              </button>
+
+              {selectedCert.imageUrl ? (
+                <div className="relative aspect-[16/11] w-full rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-white mb-6">
+                  <Image
+                    src={selectedCert.imageUrl}
+                    alt={selectedCert.title}
+                    fill
+                    sizes="(max-width: 768px) 92vw, 760px"
+                    className="object-contain p-2"
+                  />
+                </div>
+              ) : (
+                <div className="mb-6 rounded-2xl border border-[#C6A76B]/35 bg-gradient-to-br from-[#FBF8F1] to-[#EFE5CD]/60 dark:from-[#262019] dark:to-[#1F1929] p-6 text-center">
+                  <BadgeCheck className="w-10 h-10 text-[#C6A76B] mx-auto mb-3" />
+                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8A6D33] dark:text-[#D4B87E]">
+                    Verified Course Completion
+                  </p>
+                  <p className="mt-2 font-mono text-xs text-[var(--text-muted)]">
+                    Drop the original certificate scan in <code>public/images/</code> and link
+                    it in <code>src/data/portfolio.ts</code>.
+                  </p>
+                </div>
+              )}
+
+              <h3 className="font-serif text-2xl sm:text-3xl font-medium text-[var(--text-primary)]">
+                {selectedCert.title}
+              </h3>
+              <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-[var(--text-secondary)]">
+                {selectedCert.issuer && <span>{selectedCert.issuer}</span>}
+                {selectedCert.issuer && <span className="opacity-40">•</span>}
+                <span className="font-mono text-xs">{selectedCert.date}</span>
+              </div>
+
+              {selectedCert.credentialNote && (
+                <p className="mt-2 font-mono text-xs text-[var(--accent-gold-deep)]">
+                  {selectedCert.credentialNote}
+                </p>
+              )}
+
+              {selectedCert.credentialUrl && (
+                <a
+                  href={selectedCert.credentialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#30233D] dark:bg-[#E6E0F8] text-[#F8F7F4] dark:text-[#202024] px-5 py-2.5 text-sm font-medium"
+                >
+                  View Credential
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
