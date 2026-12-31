@@ -620,7 +620,7 @@ export const portfolioConfig = {
      * Set NEXT_PUBLIC_FORMSPREE_ENDPOINT in .env.local / Vercel, or paste it directly here.
      */
     formspreeEndpoint:
-      process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || "https://formspree.io/f/mzzvdazn",
+      process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || "https://formspree.io/f/mrpkdadv",
   },
   footer: {
     tagline: "Designed with curiosity. Built with purpose.",
